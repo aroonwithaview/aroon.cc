@@ -38,12 +38,13 @@
     note.hidden = false;
   }
 
-  // Line the note up with its finding, without leaving the statement or the window.
+  // Line the note up with its finding. It never leaves the statement, and it stays in the window when both fit.
   function place(claim) {
     const box = margin.getBoundingClientRect();
     const line = claim.getClientRects()[0];
-    const low = Math.max(0, 80 - box.top);
-    const high = Math.max(low, Math.min(box.height, innerHeight - 20 - box.top) - note.offsetHeight);
+    const end = Math.max(0, box.height - note.offsetHeight);
+    const low = Math.min(Math.max(0, 80 - box.top), end);
+    const high = Math.max(low, Math.min(end, innerHeight - 20 - box.top - note.offsetHeight));
     note.style.transform = `translateY(${Math.round(Math.min(Math.max(line.top - box.top + 3, low), high))}px)`;
   }
 
