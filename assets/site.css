@@ -53,6 +53,7 @@ main, .bar > .cols { width: min(1120px, 100% - 2 * clamp(20px, 4vw, 48px)); marg
 .bar a { text-decoration: none; }
 .bar-name { font: 700 18px/1 var(--serif); opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; }
 .scrolled .bar-name { opacity: 1; visibility: visible; }
+.bar .moved { justify-self: start; padding-block: 14px; text-decoration: underline; }
 .bar nav { display: flex; gap: 26px; }
 .bar nav a { padding-block: 14px; }
 .bar nav a:hover { text-decoration: underline; }
@@ -154,7 +155,7 @@ summary:hover .toggle { color: var(--ink); text-decoration: underline; text-deco
   .open > figure { order: -1; }
   .bar > .cols { display: flex; justify-content: space-between; }
   .bar nav { gap: 20px; }
-  .bar-name { display: none; }
+  .bar-name, .moved span { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

@@ -4,6 +4,7 @@ Aroon Narayanan's website. Plain HTML, CSS and JavaScript with no build step: ed
 
 - `index.html`: everything on the page. Each paper is one `<article class="paper">` with its title, coauthors, abstract, figure, link and journal status. The research statement at the top links to papers by their `id`, and the margin note copies its content from the paper's entry, so a paper is only ever edited in one place.
 - `assets/site.css`, `assets/site.js`: the design, and the behavior of the highlighted findings. The one accent color is the blue of the slides, `--mark` at the top of `site.css`.
+- The old address, sites.google.com/view/aroon-narayanan, is a Google Site whose Home, Research and CV pages each show this site in a full-page frame, because Google Sites can't redirect. `site.js` notices the frame, adds the "Now at www.aroon.cc" link and opens outside links in a new tab. Updates here show up there by themselves.
 - `research/`, `cv/`, `home/`: forward the addresses of the previous site. `cv/` and the CV link in `index.html` both point to the PDF on Dropbox, so replacing that file updates the site.
 
 When a paper is revised, update its abstract and check the numbers in its figure. The sources of the current numbers:
