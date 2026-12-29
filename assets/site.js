@@ -1,6 +1,7 @@
 // 1. Highlights the finding you point at and shows its paper in the margin.
 // 2. Opens a paper's abstract when something links to it (for example aroon.cc/#markups).
 // 3. Shows the name in the top bar once the large one has scrolled away.
+// 4. When the old Google Site shows this page inside itself, opens outside links in a new tab. SSRN, the NBER and LinkedIn refuse to load inside another page.
 {
   const claims = [...document.querySelectorAll('.claim')];
   const note = document.querySelector('.note');
@@ -76,6 +77,10 @@
   document.addEventListener('click', (e) => {
     const link = e.target.closest('a[href^="#"]');
     if (link) openPaper(link.hash.slice(1), false);
+  });
+  if (self !== top) document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href^="http"]');
+    if (link && link.host !== location.host) link.target = '_blank';
   });
   addEventListener('hashchange', () => openPaper(location.hash.slice(1), true));
   openPaper(location.hash.slice(1), true);
